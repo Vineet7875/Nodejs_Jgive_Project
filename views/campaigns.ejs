@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Campaigns</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .campaign-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .campaign-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 300px;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .campaign-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .campaign-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .campaign-info {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .campaign-label {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .no-data {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Active Campaigns</h1>
+
+  <% if (campaigns.length > 0) { %>
+    <div class="campaign-grid">
+      <% campaigns.forEach(campaign => { %>
+        <div class="campaign-card">
+          <div class="campaign-title"><%= campaign.title %></div>
+          <div class="campaign-info"><%= campaign.description %></div>
+          <div class="campaign-info"><span class="campaign-label">Goal:</span> ₹<%= campaign.goalAmount %></div>
+          <div class="campaign-info"><span class="campaign-label">Category:</span> <%= campaign.category %></div>
+          <div class="campaign-info"><span class="campaign-label">Creator:</span> <%= campaign.creator %></div>
+          <div class="campaign-info"><span class="campaign-label">Start:</span> <%= new Date(campaign.startDate).toDateString() %></div>
+          <div class="campaign-info"><span class="campaign-label">End:</span> <%= new Date(campaign.endDate).toDateString() %></div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <p class="no-data">No campaigns found.</p>
+  <% } %>
+
+</body>
+</html>
